@@ -119,7 +119,7 @@ services:
     cap_drop: ["ALL"]
 
   caddy:
-    image: caddy:2.11.6-alpine
+    image: caddy:2.11.9-alpine
     logging: *default-logging
     environment:
       PUBLIC_HOST: ${PUBLIC_HOST:-localhost}
@@ -152,7 +152,7 @@ services:
     # UDP paths fail. Enabled via the "turn" profile in COMPOSE_PROFILES.
     # Pinned: the floating 4-alpine tag moved to 4.18, which rejects the
     # removed --no-dtls flag and crash-looped every installation on update.
-    image: coturn/coturn:4.18.0-alpine
+    image: coturn/coturn:4.19.2-alpine
     logging: *default-logging
     profiles: ["turn"]
     # Bypass the image entrypoint: it runs every argument through
